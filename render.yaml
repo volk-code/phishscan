@@ -1,0 +1,9 @@
+# Render "Blueprint": tells the cloud platform how to build and run the dashboard.
+services:
+  - type: web                      # a web service = an app that listens for web requests
+    name: phishscan
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python build_model.py   # install packages, then train the model on the server
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT                # start the web server
+    healthCheckPath: /api/health                                             # Render calls this to know the app is alive

@@ -1,0 +1,6 @@
+Method,Accuracy,Precision,Phishing caught (recall),False alarms,F1
+Part 1: old model (10 UCI features),0.677,0.974,0.383,0.011,0.549
+Part 1: final model (16 features),0.693,0.972,0.417,0.013,0.583
+Real-links model alone,0.898,0.945,0.851,0.053,0.895
+Safety rules alone,0.505,0.96,0.041,0.002,0.079
+Dashboard (real-links model + rules),0.899,0.954,0.846,0.044,0.896

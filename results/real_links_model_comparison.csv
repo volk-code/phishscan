@@ -1,0 +1,4 @@
+Model,Accuracy,Precision,Recall,F1,False alarms,Training (s),Saved size (MB)
+Random Forest,0.75,0.898,0.651,0.755,0.107,6.3,65.5
+Histogram Gradient Boosting,0.752,0.918,0.638,0.752,0.083,2.1,0.4
+Logistic Regression,0.633,0.922,0.416,0.573,0.051,0.1,0.0

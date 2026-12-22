@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhishScan - check any link for phishing</title>
+<meta name="description" content="Paste a link and see whether it looks like phishing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23f3f1ec' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23b8f35a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#scan" aria-label="PhishScan home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="16" cy="16" r="5" fill="#b8f35a"/></svg>
+      PhishScan
+    </a>
+    <nav aria-label="Sections">
+      <a href="#scan">Check a link</a>
+      <a href="#insights">Activity</a>
+      <a href="#history">History</a>
+    </nav>
+    <div class="status" id="status" role="status"><i></i><span>Connecting</span></div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="scan">
+  <div class="wrap">
+    <h1>Is this link safe?</h1>
+    <p class="lede">Paste any web address. We read the link itself and tell you whether it looks like phishing.</p>
+
+    <form class="field" id="form" autocomplete="off">
+      <input id="url" type="text" inputmode="url" spellcheck="false" placeholder="https://paste-a-link-here.com" aria-label="Link to check">
+      <button class="btn" id="go" type="submit">Check link</button>
+    </form>
+    <div class="err" id="err" role="alert"></div>
+    <div class="examples" id="examples">
+      <span>Try one:</span>
+    </div>
+
+    <div class="result" id="result" hidden aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="block" id="insights">
+  <div class="wrap">
+    <div class="block-head">
+      <div><h2>Activity</h2><p>Every link checked in this dashboard, saved so you can look back at it.</p></div>
+    </div>
+    <div class="big-nums" id="bignums"></div>
+    <div class="charts">
+      <div class="panel">
+        <h3>Links checked per day</h3><div class="sub">Last 14 days</div>
+        <div class="chart-box"><canvas id="chDays" aria-label="Links checked per day"></canvas><div class="chart-empty" hidden>No links checked yet.<br>Paste one above and it shows up here.</div></div>
+      </div>
+      <div class="panel">
+        <h3>Safe vs phishing</h3><div class="sub">All checked links</div>
+        <div class="donut-box"><canvas id="chDonut" aria-label="Share of safe and phishing links"></canvas>
+          <div class="donut-center"><b id="donutPct">0%</b><span>phishing</span></div></div>
+        <div class="legend"><span><i style="background:var(--safe)"></i>Safe</span><span><i style="background:var(--danger)"></i>Phishing</span></div>
+      </div>
+    </div>
+    <div class="sample-note" id="sampleNote" hidden>
+      <span id="sampleText"></span>
+      <button class="btn ghost" id="clearSample">Clear sample data</button>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="batch">
+  <div class="wrap">
+    <div class="block-head"><div><h2>Check many links</h2><p>Paste one link per line, or upload a CSV with the links in the first column.</p></div></div>
+    <div class="panel">
+      <textarea id="batchText" spellcheck="false" placeholder="https://example.com&#10;http://secure-login.verify-account.tk/signin&#10;http://bit.ly/abc123" aria-label="Links, one per line"></textarea>
+      <div class="row">
+        <button class="btn" id="batchGo">Check all</button>
+        <label class="btn ghost" for="batchFile" tabindex="0" id="batchFileLabel">Upload CSV</label>
+        <input type="file" id="batchFile" accept=".csv,.txt" hidden>
+        <span class="grow"></span>
+      </div>
+      <div class="batch-out" id="batchOut"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="history">
+  <div class="wrap">
+    <div class="block-head"><div><h2>History</h2><p>Search past checks, filter by result, or export everything.</p></div></div>
+    <div class="tools">
+      <div class="search"><input id="q" type="search" placeholder="Search links" aria-label="Search links"></div>
+      <div class="seg-ctl" role="group" aria-label="Filter by result" id="fCtl">
+        <button data-v="" aria-pressed="true">All</button>
+        <button data-v="phishing" aria-pressed="false">Phishing</button>
+        <button data-v="safe" aria-pressed="false">Safe</button>
+      </div>
+      <a class="btn ghost" href="/api/history/export.csv" id="exp">Export CSV</a>
+      <button class="btn ghost" id="clearAll">Clear history</button>
+    </div>
+    <div class="panel" style="padding:8px 14px">
+      <table>
+        <thead><tr><th>Link</th><th>Result</th><th>Risk</th><th>Checked</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>No checks match. Paste a link above to add one.</div>
+    </div>
+    <div class="more"><button class="btn ghost" id="more" hidden>Show more</button></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>PhishScan - phishing link detection.</span>
+    <span>A risk score is an estimate, not a guarantee. Keep your browser's safe browsing on.</span>
+  </div>
+</footer>
+
+<script src="/static/vendor/chart.umd.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

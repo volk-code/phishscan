@@ -1,0 +1,13 @@
+Feature set,Model,Accuracy,Precision,Recall,F1,Accuracy std
+All 30 features,Random Forest,0.9474,0.9518,0.946,0.9489,0.0034
+All 30 features,Gradient Boosting,0.9432,0.9507,0.9387,0.9447,0.0067
+All 30 features,SVM (RBF),0.9397,0.9522,0.9298,0.9408,0.0051
+All 30 features,Decision Tree,0.9258,0.9343,0.9212,0.9276,0.0054
+All 30 features,KNN,0.9236,0.9195,0.9338,0.9266,0.0043
+All 30 features,Logistic Regression,0.919,0.9267,0.9156,0.9211,0.0044
+URL-only (10 features),Random Forest,0.8935,0.9095,0.8815,0.8951,0.0097
+URL-only (10 features),Gradient Boosting,0.8935,0.9236,0.8652,0.8934,0.0096
+URL-only (10 features),SVM (RBF),0.8925,0.9213,0.8656,0.8925,0.0115
+URL-only (10 features),Decision Tree,0.8904,0.9108,0.8735,0.8916,0.0067
+URL-only (10 features),Logistic Regression,0.8831,0.9139,0.854,0.8829,0.0106
+URL-only (10 features),KNN,0.8762,0.8944,0.8626,0.878,0.0048

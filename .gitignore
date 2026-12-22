@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+phishscan.db
+.ipynb_checkpoints/
+downloads/
