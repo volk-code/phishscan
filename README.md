@@ -271,3 +271,6 @@ phishscan/
   results/                   charts and tables
   static/                    dashboard page, fonts, Chart.js
 ```
+
+## License
+The code is released under the MIT license (see `LICENSE`). The datasets in `data/` and `phishing.csv` come from third parties (UCI, PhiUSIIL, Hannousse and Yahiouche, ISCX-URL-2016, Majestic Million, OpenPhish, Phishing.Database) and keep their own licenses and terms of use.
